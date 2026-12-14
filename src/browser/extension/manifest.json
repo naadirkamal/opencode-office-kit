@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "OpenCode Side Panel",
+  "description": "Personal side panel for chatting with OpenCode on this computer.",
+  "version": "1.0.0",
+  "minimum_chrome_version": "116",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAtdvu7nhTFvSVgAJEADBQLbodjqEKYdn6O5TLLt6+t/gEZor+m0r3Y+iI4wq2Kq2bdSKHp5UhG/iT7tH4Q8dHYN8OUmuxKBjQo/9l35+5qC9r8bK+DvB8dzFAtwqieNDWVtjRRviN2rMXeAIUSOgS+VsYdbSgq2HyZG+uorGXeiD9vPYNOqg4pVL4F7sJGL7jNunOurUf4HcUgC/94vRGREtz29oBC+2dfhRFIhQDP/tLfIyuNIRZhcpvjfZxu1LjOG3OZAz2nbULasYWowQcVBlZNMWY4aO1MNuxgkMlAsl8fikSSjgwk9QLNfkfq+25dka34Ke4veze61trnC6WhwIDAQAB",
+  "permissions": [
+    "activeTab",
+    "nativeMessaging",
+    "scripting",
+    "sidePanel",
+    "storage"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Open OpenCode for this tab"
+  },
+  "side_panel": {
+    "default_path": "panel.html"
+  },
+  "content_security_policy": {
+    "extension_pages": "default-src 'none'; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+  }
+}

@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OpenCode</title>
+  <link rel="stylesheet" href="panel.css">
+</head>
+<body>
+  <header>
+    <label for="model">Model</label>
+    <input id="model" list="models" placeholder="OpenCode default" spellcheck="false" autocomplete="off">
+    <datalist id="models"></datalist>
+    <label for="scope">Send to AI</label>
+    <select id="scope">
+      <option value="selection">Selection only</option>
+      <option value="page">Whole page</option>
+      <option value="none">Nothing (chat only)</option>
+    </select>
+  </header>
+  <main id="log" aria-live="polite"></main>
+  <footer>
+    <textarea id="input" rows="4" placeholder="Ask OpenCode…" aria-label="Message"></textarea>
+    <div class="buttons">
+      <button id="send" class="primary">Send</button>
+      <button id="apply" disabled>Apply</button>
+      <button id="fresh">New chat</button>
+    </div>
+    <p>What you share, with the page title and address, is sent to the model's provider and kept in OpenCode's chat history. Ctrl+Enter = Send</p>
+  </footer>
+  <script type="module" src="panel.js"></script>
+</body>
+</html>
