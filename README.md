@@ -2,7 +2,7 @@
 
 One setup file that adds [OpenCode](https://opencode.ai) to **Word, Excel, PowerPoint and Chrome** on Windows.
 
-**[Download the setup](../../releases)** · [हिंदी/Hinglish mein padhein](#hinglish)
+**[Download the setup](../../releases)**
 
 ![The setup window](docs/setup.png)
 
@@ -92,37 +92,6 @@ The result is `dist\OpenCode-Office-Kit-Setup.exe`. To try a build in a folder o
 
 The upload pages are already built. To change them, run `npm install`, `npm test` and `npm run build` in
 `src\upload-pages`.
-
----
-
-<a id="hinglish"></a>
-
-# Hinglish
-
-Ek setup file jo OpenCode ko **Word, Excel, PowerPoint aur Chrome** se jod deti hai.
-
-### Kaise lagayein
-
-1. [Releases](../../releases) se `OpenCode-Office-Kit-Setup.exe` download karein.
-2. Word, Excel aur PowerPoint band karein, phir file kholein.
-3. Windows **"Windows protected your PC"** dikhaye to ghabrayein nahi. Is setup par paid certificate nahi hai, isliye
-   aisa aata hai. File isi page se li ho to **More info**, phir **Run anyway** dabayein.
-4. **Install** dabayein. 350 MB tak download hoga.
-5. Chrome Web Store khule to **Add to Chrome** dabayein.
-6. Side panel ke liye aakhri page ke steps karein. Chrome ye kaam kisi setup ko nahi karne deta:
-   1. `chrome://extensions` kholein aur **Developer mode** on karein.
-   2. **Load unpacked** dabakar apne user folder mein `OpenCodeKit\browser\extension` chunein.
-7. OpenCode ek baar kholein aur poora load hone dein.
-
-Ab Word, Excel ya PowerPoint kholein aur **Home** tab mein **OpenCode chat** dabayein.
-
-### Dhyan rakhein
-
-- **Auto (free models)** bina account ke chalta hai, par uski limit hoti hai. Limit khatam ho to thodi der baad try karein,
-  ya OpenCode ki **Settings > Providers** mein apna AI account jodein.
-- Jo content aap **Send to AI** mein chunte hain, wo AI company ko jaata hai. Gopniya files free models ko na bhejein.
-- OpenCode se nayi files `Documents\OpenCode Office` mein banti hain.
-- Hatane ke liye: **Windows Settings > Apps > OpenCode Office Kit > Uninstall**.
 
 ## License
 
