@@ -25,6 +25,24 @@ namespace OpenCodeShared
         public const string Auto = "auto";
         private const int MaxTries = 4, MaxPerService = 2, MinContext = 32000;
         private static readonly string[] Order = { "opencode", "openrouter", "vercel" };
+        // Free models from best to worst, by public benchmarks (Artificial Analysis Intelligence Index, December 2026).
+        // A name matches when the model id contains it. Models not listed come after these, and those known to keep
+        // what is sent to them for training come last.
+        private static readonly string[] Quality =
+        {
+            "muse-ember", "deepseek-v4.1-flash", "mimo-v2.6-flash", "hy4-flash", "glm-5.3", "gemma-4-31b",
+            "gemma-4-26b", "flint", "subq-savant", "nemotron-3.5-super", "nemotron-3-ultra",
+        };
+        private static readonly string[] KeepsData = { "iceman", "big-pickle", "tidepool" };
+
+        public static int Rank(string id)
+        {
+            for (int i = 0; i < Quality.Length; i++)
+                if (id.IndexOf(Quality[i], StringComparison.OrdinalIgnoreCase) >= 0) return i;
+            foreach (string name in KeepsData)
+                if (id.IndexOf(name, StringComparison.OrdinalIgnoreCase) >= 0) return Quality.Length + 1;
+            return Quality.Length;
+        }
         private readonly Func<string, Process> launch; // starts the CLI; throws if the user pressed Stop
         private readonly string agent, title, stateFile;
         private static readonly JavaScriptSerializer Json = new JavaScriptSerializer { MaxJsonLength = int.MaxValue };
@@ -112,7 +130,8 @@ namespace OpenCodeShared
                           && !Regex.IsMatch(id, "contributor|alpha|stealth", RegexOptions.IgnoreCase)
                           && Equals(Get(item, "enabled"), true) && (Get(item, "status") as string) == "active"
                           && size >= MinContext && CostsNothing(Get(item, "cost"))
-                    orderby name == sessionModel ? 0 : name == last ? 1 : 2,
+                    // The chat's own model first, so a conversation keeps its context; then the best model.
+                    orderby name == sessionModel ? 0 : 1, Rank(id), name == last ? 0 : 1,
                             Array.IndexOf(Order, Service(name)), size descending, name
                     select name).ToList();
         }
